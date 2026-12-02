@@ -29,7 +29,7 @@ export function Segmented<T extends string>({ options, value, onChange, classNam
             className={cn(
               'h-10 flex-1 px-3 text-sm font-medium transition-colors',
               i > 0 && 'border-l border-ink',
-              active ? 'bg-ink text-bg' : 'hover:bg-ink/5',
+              active ? 'bg-ink text-bg' : 'hover:bg-hover',
             )}
           >
             {o.label}

@@ -54,7 +54,7 @@ export function ProfilePage() {
             <SectionTitle>Cuenta</SectionTitle>
             <Link
               to="/ajustes"
-              className="flex items-center justify-between border-b border-border py-4 transition-colors hover:text-brand"
+              className="flex items-center justify-between border-b border-border py-4 transition-colors hover:text-brand-strong"
             >
               <span>
                 <span className="block font-medium">Contraseña y personalización</span>

@@ -37,7 +37,8 @@ supabase/migrations/       Esquema SQL (tablas, vistas de saldos, RLS)
 - Nombre/apellidos en `user_metadata.first_name/last_name` (`features/auth/profile.ts`). La contraseña no puede mostrarse, solo cambiarse (Ajustes).
 - Preferencias en `user_metadata.preferences` vía `usePreferences()`: tema (light/dark/system), moneda, ocultar importes.
 - Formato de dinero configurado a nivel de módulo (`configureMoney`); `PreferencesProvider` remonta la UI al cambiar moneda u ocultación. Usa siempre `formatMoney` / `<Amount>` / `currencySymbol()`, nunca "€" literal.
-- Tema oscuro: tokens redefinidos en `:root[data-theme='dark']`. Las categorías conservan su color; el texto sobre ellas usa `text-on-category`.
+- Color = paleta × modo: `data-palette` (8 paletas, Original por defecto) y `data-theme` (light/dark) en <html>; las reglas también valen en cualquier elemento con `data-palette` (miniaturas). Todos los valores viven en `src/styles/tokens.css` y cumplen WCAG AA.
+- Tokens de color: `bg surface border ink muted hover`, `brand` (decorativo/gráficos) vs `brand-strong` (texto y botones), `negative`/`positive` (estados), `on-category` (texto sobre categorías), y las 6 categorías. Tailwind usa `@theme inline` para que cada elemento lea sus propios tokens.
 
 ## Reglas visuales (obligatorias)
 - `border-radius: 0` y **sin sombras, degradados ni glassmorphism**. El tema de Tailwind anula `--radius-*` y `--shadow-*`: no reintroducirlos.

@@ -7,9 +7,11 @@
 
 /*
  * Tema de Tailwind construido desde los tokens.
+ * `inline`: las utilidades leen var(--folio-*) en cada elemento, así un
+ * elemento con data-palette (miniaturas de Ajustes) pinta con su propia paleta.
  * Se anulan radios y sombras por completo: no existen en folio.
  */
-@theme {
+@theme inline {
   --color-*: initial;
   --color-bg: var(--folio-bg);
   --color-surface: var(--folio-surface);
@@ -17,6 +19,9 @@
   --color-ink: var(--folio-ink);
   --color-muted: var(--folio-muted);
   --color-brand: var(--folio-brand);
+  --color-brand-strong: var(--folio-brand-strong);
+  --color-hover: var(--folio-hover);
+  --color-positive: var(--folio-positive);
   --color-negative: var(--folio-negative);
   --color-on-category: var(--folio-on-category);
   --color-scrim: var(--folio-scrim);

@@ -2,16 +2,31 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { useAuth } from '@/features/auth/AuthProvider'
 import { configureMoney, CURRENCIES, DEFAULT_CURRENCY, type CurrencyCode } from '@/lib/money'
 import { supabase } from '@/lib/supabase'
-import { applyTheme, watchSystemTheme, type ThemePref } from './theme'
+import {
+  applyPalette,
+  applyTheme,
+  DEFAULT_PALETTE,
+  isPaletteId,
+  watchSystemTheme,
+  type PaletteId,
+  type ThemePref,
+} from './theme'
 
 /** Preferencias de personalización. Se guardan en user_metadata.preferences. */
 export interface Preferences {
   theme: ThemePref
+  /** Colección cromática, independiente del modo claro/oscuro */
+  palette: PaletteId
   currency: CurrencyCode
   hideAmounts: boolean
 }
 
-const DEFAULTS: Preferences = { theme: 'light', currency: DEFAULT_CURRENCY, hideAmounts: false }
+const DEFAULTS: Preferences = {
+  theme: 'light',
+  palette: DEFAULT_PALETTE,
+  currency: DEFAULT_CURRENCY,
+  hideAmounts: false,
+}
 
 interface PreferencesState {
   prefs: Preferences
@@ -25,6 +40,8 @@ function sanitize(raw: unknown): Preferences {
   const p = (raw ?? {}) as Partial<Preferences>
   return {
     theme: p.theme === 'dark' || p.theme === 'system' || p.theme === 'light' ? p.theme : DEFAULTS.theme,
+    // Usuarios sin paleta guardada → Original
+    palette: isPaletteId(p.palette) ? p.palette : DEFAULTS.palette,
     currency: CURRENCIES.some((c) => c.code === p.currency) ? (p.currency as CurrencyCode) : DEFAULTS.currency,
     hideAmounts: typeof p.hideAmounts === 'boolean' ? p.hideAmounts : DEFAULTS.hideAmounts,
   }
@@ -41,6 +58,10 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     applyTheme(prefs.theme)
     return watchSystemTheme(prefs.theme)
   }, [prefs.theme])
+
+  useEffect(() => {
+    applyPalette(prefs.palette)
+  }, [prefs.palette])
 
   const update = useCallback(
     async (patch: Partial<Preferences>) => {

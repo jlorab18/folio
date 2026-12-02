@@ -2,37 +2,26 @@
  * folio. — tokens de diseño
  * Fuente única de verdad para color, tipografía, espaciado y movimiento.
  * Cualquier valor visual de la app debe salir de aquí.
+ *
+ * Color = paleta × modo:
+ *   data-palette en <html> (original · matcha · sand · nordic · terracotta · lavender · graphite · olive)
+ *   data-theme   en <html> (light · dark)
+ * Sin data-palette se usa Original. Las mismas reglas funcionan en cualquier
+ * elemento con data-palette (p. ej. las miniaturas de Ajustes).
+ *
+ * Tokens semánticos de color (todos verificados con WCAG AA):
+ *   bg · surface · border · ink · muted · hover
+ *   brand         acento de identidad (decorativo y gráficos, ≥ 3:1)
+ *   brand-strong  acento para texto y botones (≥ 4.5:1)
+ *   negative · positive  estados de error y éxito (≥ 4.5:1, tonos fijos rojo/verde)
+ *   on-category   texto sobre colores de categoría (≥ 4.5:1)
+ *   fijos · compras · ocio · alimentacion · ahorro · otros  categorías de sobre
  */
 :root {
   color-scheme: light;
 
-  /* Superficies */
-  --folio-bg: #f6f5f0;
-  --folio-surface: #ffffff;
-  --folio-border: #d9dad3;
-
-  /* Texto */
-  --folio-ink: #202420;
-  --folio-muted: #737970;
-  /* Texto sobre colores de categoría (siempre oscuro: las categorías son claras en ambos temas) */
-  --folio-on-category: #202420;
-
-  /* Marca */
-  --folio-brand: #648675;
-
-  /* Categorías de sobre */
-  --folio-ahorro: #b8cdba;
-  --folio-fijos: #b6c7df;
-  --folio-alimentacion: #e8c99d;
-  --folio-ocio: #cbbce0;
-  --folio-compras: #ddb6b0;
-  --folio-otros: #e4e3dc;
-
-  /* Estados (derivados de la paleta, sin colores ajenos) */
-  --folio-negative: #9a4f45;
-
   /* Fondo tras paneles modales */
-  --folio-scrim: rgb(32 36 32 / 0.3);
+  --folio-scrim: color-mix(in oklab, var(--folio-ink) 30%, transparent);
 
   /* Tipografía */
   --folio-font-sans: 'Geist Sans', ui-sans-serif, system-ui, sans-serif;
@@ -47,24 +36,359 @@
   --folio-max-width: 72rem;
 }
 
-/*
- * Tema oscuro. Se activa con data-theme="dark" en <html>
- * (lo gestiona la preferencia de Ajustes → Personalización).
- * Las categorías conservan sus tonos de marca.
- */
 :root[data-theme='dark'] {
   color-scheme: dark;
-
-  --folio-bg: #161816;
-  --folio-surface: #1e211e;
-  --folio-border: #353934;
-
-  --folio-ink: #ecede8;
-  --folio-muted: #9a9f96;
-
-  --folio-brand: #8fb09f;
-  --folio-otros: #4a4e48;
-  --folio-negative: #e08b7f;
-
   --folio-scrim: rgb(0 0 0 / 0.55);
 }
+
+/* ─────────────────────────────────────────────────────────────
+ * Paletas (valores calculados en OKLab a partir de la base de
+ * cada paleta y comprobados con contraste WCAG AA)
+ * ───────────────────────────────────────────────────────────── */
+
+/* Original · claro */
+:root:not([data-palette]),
+[data-palette='original'] {
+  --folio-bg: #F6F5F0;
+  --folio-surface: #FFFFFF;
+  --folio-border: #D9DAD3;
+  --folio-ink: #202420;
+  --folio-muted: #6D6F6A;
+  --folio-hover: #EAE9E4;
+  --folio-brand: #648675;
+  --folio-brand-strong: #587566;
+  --folio-negative: #B3513E;
+  --folio-positive: #377C49;
+  --folio-on-category: #202420;
+  --folio-fijos: #B6C7DF;
+  --folio-compras: #DDB6B0;
+  --folio-ocio: #CBBCE0;
+  --folio-alimentacion: #E8C99D;
+  --folio-ahorro: #B8CDBA;
+  --folio-otros: #E4E3DC;
+}
+
+/* Original · oscuro */
+:root[data-theme='dark']:not([data-palette]),
+[data-theme='dark'][data-palette='original'],
+[data-theme='dark'] [data-palette='original'] {
+  --folio-bg: #191E1B;
+  --folio-surface: #222724;
+  --folio-border: #393E3A;
+  --folio-ink: #FAF9F6;
+  --folio-muted: #8D8F8B;
+  --folio-hover: #242926;
+  --folio-brand: #648675;
+  --folio-brand-strong: #789586;
+  --folio-negative: #D9705E;
+  --folio-positive: #6CB37F;
+  --folio-on-category: #202420;
+  --folio-fijos: #B6C7DF;
+  --folio-compras: #DDB6B0;
+  --folio-ocio: #CBBCE0;
+  --folio-alimentacion: #E8C99D;
+  --folio-ahorro: #B8CDBA;
+  --folio-otros: #505450;
+}
+
+/* Matcha · claro */
+[data-palette='matcha'] {
+  --folio-bg: #F0F2E9;
+  --folio-surface: #FAFBF8;
+  --folio-border: #CFD3C9;
+  --folio-ink: #29362B;
+  --folio-muted: #666F65;
+  --folio-hover: #E5E8DE;
+  --folio-brand: #71865C;
+  --folio-brand-strong: #5F7250;
+  --folio-negative: #B04F3D;
+  --folio-positive: #367A48;
+  --folio-on-category: #29362B;
+  --folio-fijos: #A9BC98;
+  --folio-compras: #D2D9AE;
+  --folio-ocio: #C9B89A;
+  --folio-alimentacion: #91A99B;
+  --folio-ahorro: #DCE3CF;
+  --folio-otros: #DEE1D8;
+}
+
+/* Matcha · oscuro */
+[data-theme='dark'][data-palette='matcha'],
+[data-theme='dark'] [data-palette='matcha'] {
+  --folio-bg: #1C231C;
+  --folio-surface: #252C25;
+  --folio-border: #3B423B;
+  --folio-ink: #F6F7F2;
+  --folio-muted: #90948D;
+  --folio-hover: #272E26;
+  --folio-brand: #71865C;
+  --folio-brand-strong: #869874;
+  --folio-negative: #DC7765;
+  --folio-positive: #6CB37F;
+  --folio-on-category: #29362B;
+  --folio-fijos: #A9BC98;
+  --folio-compras: #D2D9AE;
+  --folio-ocio: #C9B89A;
+  --folio-alimentacion: #91A99B;
+  --folio-ahorro: #DCE3CF;
+  --folio-otros: #515750;
+}
+
+/* Sand · claro */
+[data-palette='sand'] {
+  --folio-bg: #F4EFE7;
+  --folio-surface: #FCFAF8;
+  --folio-border: #D5CFC7;
+  --folio-ink: #382F28;
+  --folio-muted: #726A62;
+  --folio-hover: #EAE4DC;
+  --folio-brand: #9C795D;
+  --folio-brand-strong: #836650;
+  --folio-negative: #AE4E3C;
+  --folio-positive: #357947;
+  --folio-on-category: #382F28;
+  --folio-fijos: #C7AB90;
+  --folio-compras: #DFCCAE;
+  --folio-ocio: #B8A99D;
+  --folio-alimentacion: #CDA18C;
+  --folio-ahorro: #D5D5BC;
+  --folio-otros: #E3DED6;
+}
+
+/* Sand · oscuro */
+[data-theme='dark'][data-palette='sand'],
+[data-theme='dark'] [data-palette='sand'] {
+  --folio-bg: #28221D;
+  --folio-surface: #312B26;
+  --folio-border: #47413C;
+  --folio-ink: #F8F5F1;
+  --folio-muted: #99948F;
+  --folio-hover: #332C27;
+  --folio-brand: #9C795D;
+  --folio-brand-strong: #AD9078;
+  --folio-negative: #DC7866;
+  --folio-positive: #6CB37F;
+  --folio-on-category: #382F28;
+  --folio-fijos: #C7AB90;
+  --folio-compras: #DFCCAE;
+  --folio-ocio: #B8A99D;
+  --folio-alimentacion: #CDA18C;
+  --folio-ahorro: #D5D5BC;
+  --folio-otros: #5C5651;
+}
+
+/* Nordic · claro */
+[data-palette='nordic'] {
+  --folio-bg: #EFF2F5;
+  --folio-surface: #FAFBFC;
+  --folio-border: #CED3D8;
+  --folio-ink: #263341;
+  --folio-muted: #636E79;
+  --folio-hover: #E4E7EB;
+  --folio-brand: #607F9D;
+  --folio-brand-strong: #54708A;
+  --folio-negative: #B04F3D;
+  --folio-positive: #367A48;
+  --folio-on-category: #263341;
+  --folio-fijos: #9CB6CE;
+  --folio-compras: #BCCAD9;
+  --folio-ocio: #8FA5B5;
+  --folio-alimentacion: #D1D8E0;
+  --folio-ahorro: #AABFBD;
+  --folio-otros: #DDE1E5;
+}
+
+/* Nordic · oscuro */
+[data-theme='dark'][data-palette='nordic'],
+[data-theme='dark'] [data-palette='nordic'] {
+  --folio-bg: #19222C;
+  --folio-surface: #222B35;
+  --folio-border: #39414B;
+  --folio-ink: #F5F7F9;
+  --folio-muted: #8E939B;
+  --folio-hover: #242D37;
+  --folio-brand: #607F9D;
+  --folio-brand-strong: #7B95AE;
+  --folio-negative: #DB7564;
+  --folio-positive: #6CB37F;
+  --folio-on-category: #263341;
+  --folio-fijos: #9CB6CE;
+  --folio-compras: #BCCAD9;
+  --folio-ocio: #8FA5B5;
+  --folio-alimentacion: #D1D8E0;
+  --folio-ahorro: #AABFBD;
+  --folio-otros: #4F575F;
+}
+
+/* Terracotta · claro */
+[data-palette='terracotta'] {
+  --folio-bg: #F7EFE9;
+  --folio-surface: #FDFAF8;
+  --folio-border: #DACFC9;
+  --folio-ink: #422F29;
+  --folio-muted: #796861;
+  --folio-hover: #EDE4DE;
+  --folio-brand: #AD6B50;
+  --folio-brand-strong: #965E48;
+  --folio-negative: #AF4F3C;
+  --folio-positive: #357947;
+  --folio-on-category: #422F29;
+  --folio-fijos: #CB917B;
+  --folio-compras: #E3B7A2;
+  --folio-ocio: #D7B58A;
+  --folio-alimentacion: #B5A68D;
+  --folio-ahorro: #C9A6AA;
+  --folio-otros: #E7DED8;
+}
+
+/* Terracotta · oscuro */
+[data-theme='dark'][data-palette='terracotta'],
+[data-theme='dark'] [data-palette='terracotta'] {
+  --folio-bg: #2B211E;
+  --folio-surface: #342A27;
+  --folio-border: #4A403D;
+  --folio-ink: #FAF5F2;
+  --folio-muted: #9B9390;
+  --folio-hover: #362C28;
+  --folio-brand: #AD6B50;
+  --folio-brand-strong: #BF8972;
+  --folio-negative: #DD7967;
+  --folio-positive: #6CB37F;
+  --folio-on-category: #422F29;
+  --folio-fijos: #CB917B;
+  --folio-compras: #E3B7A2;
+  --folio-ocio: #D7B58A;
+  --folio-alimentacion: #B5A68D;
+  --folio-ahorro: #C9A6AA;
+  --folio-otros: #5F5552;
+}
+
+/* Lavender · claro */
+[data-palette='lavender'] {
+  --folio-bg: #F4F0F7;
+  --folio-surface: #FCFAFD;
+  --folio-border: #D4D0D9;
+  --folio-ink: #342D40;
+  --folio-muted: #716A7B;
+  --folio-hover: #E9E5ED;
+  --folio-brand: #89749F;
+  --folio-brand-strong: #77658B;
+  --folio-negative: #B04F3D;
+  --folio-positive: #367A48;
+  --folio-on-category: #342D40;
+  --folio-fijos: #B9A8D0;
+  --folio-compras: #D8C6E3;
+  --folio-ocio: #A6B4CF;
+  --folio-alimentacion: #D7B5C5;
+  --folio-ahorro: #B9C9C4;
+  --folio-otros: #E3DFE7;
+}
+
+/* Lavender · oscuro */
+[data-theme='dark'][data-palette='lavender'],
+[data-theme='dark'] [data-palette='lavender'] {
+  --folio-bg: #25212D;
+  --folio-surface: #2E2A36;
+  --folio-border: #44404C;
+  --folio-ink: #F8F6FA;
+  --folio-muted: #96939D;
+  --folio-hover: #302C37;
+  --folio-brand: #89749F;
+  --folio-brand-strong: #9F8EB2;
+  --folio-negative: #DC7866;
+  --folio-positive: #6CB37F;
+  --folio-on-category: #342D40;
+  --folio-fijos: #B9A8D0;
+  --folio-compras: #D8C6E3;
+  --folio-ocio: #A6B4CF;
+  --folio-alimentacion: #D7B5C5;
+  --folio-ahorro: #B9C9C4;
+  --folio-otros: #595560;
+}
+
+/* Graphite · claro */
+[data-palette='graphite'] {
+  --folio-bg: #F1F1EF;
+  --folio-surface: #FBFBFA;
+  --folio-border: #CECECC;
+  --folio-ink: #202020;
+  --folio-muted: #6C6C6B;
+  --folio-hover: #E5E5E3;
+  --folio-brand: #727272;
+  --folio-brand-strong: #6C6C6C;
+  --folio-negative: #B04F3D;
+  --folio-positive: #367A48;
+  --folio-on-category: #202020;
+  --folio-fijos: #929292;
+  --folio-compras: #ADADAD;
+  --folio-ocio: #C2C2C2;
+  --folio-alimentacion: #D5D5D5;
+  --folio-ahorro: #E2E2E2;
+  --folio-otros: #DEDEDC;
+}
+
+/* Graphite · oscuro */
+[data-theme='dark'][data-palette='graphite'],
+[data-theme='dark'] [data-palette='graphite'] {
+  --folio-bg: #191919;
+  --folio-surface: #222222;
+  --folio-border: #393938;
+  --folio-ink: #F7F7F5;
+  --folio-muted: #8B8B8A;
+  --folio-hover: #242424;
+  --folio-brand: #727272;
+  --folio-brand-strong: #8A8A89;
+  --folio-negative: #D9705E;
+  --folio-positive: #6CB37F;
+  --folio-on-category: #202020;
+  --folio-fijos: #929292;
+  --folio-compras: #ADADAD;
+  --folio-ocio: #C2C2C2;
+  --folio-alimentacion: #D5D5D5;
+  --folio-ahorro: #E2E2E2;
+  --folio-otros: #4F4F4E;
+}
+
+/* Olive · claro */
+[data-palette='olive'] {
+  --folio-bg: #F1F0E5;
+  --folio-surface: #FBFAF7;
+  --folio-border: #D2D1C6;
+  --folio-ink: #333629;
+  --folio-muted: #6B6D60;
+  --folio-hover: #E6E6DB;
+  --folio-brand: #7D8050;
+  --folio-brand-strong: #6B6E47;
+  --folio-negative: #AE4E3C;
+  --folio-positive: #357947;
+  --folio-on-category: #333629;
+  --folio-fijos: #A8AD80;
+  --folio-compras: #C9C49C;
+  --folio-ocio: #B5B9A6;
+  --folio-alimentacion: #C6A987;
+  --folio-ahorro: #DBD8BE;
+  --folio-otros: #E0E0D4;
+}
+
+/* Olive · oscuro */
+[data-theme='dark'][data-palette='olive'],
+[data-theme='dark'] [data-palette='olive'] {
+  --folio-bg: #22251B;
+  --folio-surface: #2B2E24;
+  --folio-border: #41443A;
+  --folio-ink: #F7F6EF;
+  --folio-muted: #94968C;
+  --folio-hover: #2D2F25;
+  --folio-brand: #7D8050;
+  --folio-brand-strong: #959870;
+  --folio-negative: #DD7967;
+  --folio-positive: #6CB37F;
+  --folio-on-category: #333629;
+  --folio-fijos: #A8AD80;
+  --folio-compras: #C9C49C;
+  --folio-ocio: #B5B9A6;
+  --folio-alimentacion: #C6A987;
+  --folio-ahorro: #DBD8BE;
+  --folio-otros: #56594F;
+}
+

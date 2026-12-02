@@ -8,11 +8,14 @@
     <meta name="description" content="folio. — Cada euro tiene un propósito." />
     <title>folio.</title>
     <script>
-      // Aplica el tema guardado antes del primer pintado (evita el destello claro)
+      // Aplica modo y paleta guardados antes del primer pintado (evita destellos)
       try {
         var t = localStorage.getItem('folio-theme')
         if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t
+        var p = localStorage.getItem('folio-palette')
+        if (/^(original|matcha|sand|nordic|terracotta|lavender|graphite|olive)$/.test(p || ''))
+          document.documentElement.dataset.palette = p
       } catch (e) {}
     </script>
   </head>

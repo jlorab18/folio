@@ -23,7 +23,7 @@ export function FormFooter({
         {busy ? 'Guardando…' : label}
       </Button>
       {message && (
-        <p role="status" className={`text-sm ${message.ok ? 'text-brand' : 'text-negative'}`}>
+        <p role="status" className={`text-sm ${message.ok ? 'text-positive' : 'text-negative'}`}>
           {message.text}
         </p>
       )}

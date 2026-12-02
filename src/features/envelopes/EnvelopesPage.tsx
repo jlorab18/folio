@@ -141,7 +141,7 @@ function ManageRow({
           <ArrowDown size={14} strokeWidth={1.5} />
         </OrderButton>
       </div>
-      <button type="button" onClick={onEdit} className="min-w-0 text-left hover:text-brand">
+      <button type="button" onClick={onEdit} className="min-w-0 text-left hover:text-brand-strong">
         <span className="flex items-center gap-2.5">
           <Swatch kind={e.kind} />
           <span className="truncate font-medium">{e.name}</span>

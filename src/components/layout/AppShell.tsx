@@ -55,7 +55,7 @@ export function AppShell() {
           <button
             type="button"
             onClick={() => newEntry()}
-            className="flex h-10 w-full items-center justify-between border border-ink bg-ink px-4 text-sm font-medium text-bg transition-colors hover:border-brand hover:bg-brand"
+            className="flex h-10 w-full items-center justify-between border border-ink bg-ink px-4 text-sm font-medium text-bg transition-colors hover:border-brand-strong hover:bg-brand-strong"
           >
             Nuevo movimiento
             <Plus size={16} strokeWidth={1.5} />
@@ -88,7 +88,7 @@ export function AppShell() {
       </aside>
 
       {/* Cabecera · móvil y tablet */}
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-bg px-4 sm:px-6 lg:hidden">
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-bg px-5 sm:px-6 lg:hidden">
         <Logo />
         <div className="flex items-center gap-1">
           <NavLink
@@ -105,7 +105,7 @@ export function AppShell() {
       </header>
 
       <main className="min-w-0 pb-24 lg:pb-0">
-        <div className="mx-auto w-full max-w-[var(--folio-max-width)] px-4 py-8 sm:px-6 sm:py-10 lg:px-12 lg:py-14">
+        <div className="mx-auto w-full max-w-[var(--folio-max-width)] px-5 py-8 sm:px-6 sm:py-10 lg:px-12 lg:py-14">
           <Outlet />
         </div>
       </main>

@@ -5,6 +5,7 @@ import { PageHeader, SectionTitle } from '@/components/layout/PageHeader'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { getProfile, updatePassword } from '@/features/auth/profile'
 import { CURRENCIES, currencySymbol, type CurrencyCode } from '@/lib/money'
+import { PalettePicker } from './PalettePicker'
 import { usePreferences } from './PreferencesProvider'
 import type { ThemePref } from './theme'
 
@@ -13,6 +14,7 @@ export function SettingsPage() {
     <>
       <PageHeader eyebrow="Ajustes" title="Ajustes" />
       <div className="flex flex-col gap-14">
+        <Appearance />
         <Personalization />
         <PasswordForm />
         <SessionSection />
@@ -38,6 +40,44 @@ function SessionSection() {
   )
 }
 
+/** Modo (claro/oscuro/sistema) y paleta: dos controles independientes. */
+function Appearance() {
+  const { prefs, update } = usePreferences()
+  const [error, setError] = useState<string | null>(null)
+
+  async function save(patch: Parameters<typeof update>[0]) {
+    setError(await update(patch))
+  }
+
+  return (
+    <section>
+      <SectionTitle>Apariencia</SectionTitle>
+      <SettingRow title="Modo" description="Claro, oscuro o el mismo que tu dispositivo.">
+        <Segmented<ThemePref>
+          label="Modo"
+          value={prefs.theme}
+          onChange={(theme) => void save({ theme })}
+          options={[
+            { value: 'light', label: 'Claro' },
+            { value: 'dark', label: 'Oscuro' },
+            { value: 'system', label: 'Sistema' },
+          ]}
+        />
+      </SettingRow>
+      <div className="flex flex-col gap-4 border-b border-border py-5">
+        <div>
+          <p className="font-medium">Paleta</p>
+          <p className="mt-1 max-w-md text-[13px] text-muted">
+            Los colores de folio. Cada paleta tiene su versión clara y oscura, y se adapta al modo elegido.
+          </p>
+        </div>
+        <PalettePicker value={prefs.palette} onChange={(palette) => void save({ palette })} />
+      </div>
+      {error && <p className="mt-4 text-sm text-negative">No se pudo guardar en tu cuenta: {error}</p>}
+    </section>
+  )
+}
+
 function Personalization() {
   const { prefs, update } = usePreferences()
   const [error, setError] = useState<string | null>(null)
@@ -50,19 +90,6 @@ function Personalization() {
     <section>
       <SectionTitle>Personalización</SectionTitle>
       <div>
-        <SettingRow title="Tema" description="Claro, oscuro o el mismo que tu dispositivo.">
-          <Segmented<ThemePref>
-            label="Tema"
-            value={prefs.theme}
-            onChange={(theme) => void save({ theme })}
-            options={[
-              { value: 'light', label: 'Claro' },
-              { value: 'dark', label: 'Oscuro' },
-              { value: 'system', label: 'Sistema' },
-            ]}
-          />
-        </SettingRow>
-
         <SettingRow
           title="Moneda"
           description="Cambia el símbolo con el que se muestran los importes. No convierte las cantidades ya registradas."

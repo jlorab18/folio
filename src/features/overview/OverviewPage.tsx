@@ -49,7 +49,7 @@ export function OverviewPage() {
                   <button
                     type="button"
                     onClick={allocate}
-                    className="num inline-flex items-center gap-1.5 text-[13px] font-medium text-brand hover:text-ink"
+                    className="num inline-flex items-center gap-1.5 text-[13px] font-medium text-brand-strong hover:text-ink"
                   >
                     Repartir {formatMoney(summary.unassigned)}
                     <ArrowRight size={14} strokeWidth={1.5} />
