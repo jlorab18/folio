@@ -1,0 +1,126 @@
+@import '@fontsource/geist-sans/400.css';
+@import '@fontsource/geist-sans/500.css';
+@import '@fontsource/geist-sans/600.css';
+@import '@fontsource/geist-mono/400.css';
+@import './styles/tokens.css';
+@import 'tailwindcss';
+
+/*
+ * Tema de Tailwind construido desde los tokens.
+ * Se anulan radios y sombras por completo: no existen en folio.
+ */
+@theme {
+  --color-*: initial;
+  --color-bg: var(--folio-bg);
+  --color-surface: var(--folio-surface);
+  --color-border: var(--folio-border);
+  --color-ink: var(--folio-ink);
+  --color-muted: var(--folio-muted);
+  --color-brand: var(--folio-brand);
+  --color-negative: var(--folio-negative);
+  --color-on-category: var(--folio-on-category);
+  --color-scrim: var(--folio-scrim);
+  --color-ahorro: var(--folio-ahorro);
+  --color-fijos: var(--folio-fijos);
+  --color-alimentacion: var(--folio-alimentacion);
+  --color-ocio: var(--folio-ocio);
+  --color-compras: var(--folio-compras);
+  --color-otros: var(--folio-otros);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+
+  --font-sans: var(--folio-font-sans);
+  --font-mono: var(--folio-font-mono);
+
+  --default-transition-duration: var(--folio-duration);
+  --default-transition-timing-function: var(--folio-ease);
+
+  --animate-fade-in: fade-in var(--folio-duration) var(--folio-ease);
+  --animate-slide-up: slide-up 200ms var(--folio-ease);
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  * {
+    border-radius: 0;
+    border-color: var(--folio-border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background: var(--folio-bg);
+    color: var(--folio-ink);
+    font-family: var(--folio-font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  ::selection {
+    background: var(--folio-ink);
+    color: var(--folio-bg);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--folio-ink);
+    outline-offset: 2px;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Etiqueta secundaria editorial: mayúsculas, tracking amplio */
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--folio-muted);
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+    letter-spacing: -0.02em;
+  }
+}

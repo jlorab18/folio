@@ -1,0 +1,70 @@
+/*
+ * folio. — tokens de diseño
+ * Fuente única de verdad para color, tipografía, espaciado y movimiento.
+ * Cualquier valor visual de la app debe salir de aquí.
+ */
+:root {
+  color-scheme: light;
+
+  /* Superficies */
+  --folio-bg: #f6f5f0;
+  --folio-surface: #ffffff;
+  --folio-border: #d9dad3;
+
+  /* Texto */
+  --folio-ink: #202420;
+  --folio-muted: #737970;
+  /* Texto sobre colores de categoría (siempre oscuro: las categorías son claras en ambos temas) */
+  --folio-on-category: #202420;
+
+  /* Marca */
+  --folio-brand: #648675;
+
+  /* Categorías de sobre */
+  --folio-ahorro: #b8cdba;
+  --folio-fijos: #b6c7df;
+  --folio-alimentacion: #e8c99d;
+  --folio-ocio: #cbbce0;
+  --folio-compras: #ddb6b0;
+  --folio-otros: #e4e3dc;
+
+  /* Estados (derivados de la paleta, sin colores ajenos) */
+  --folio-negative: #9a4f45;
+
+  /* Fondo tras paneles modales */
+  --folio-scrim: rgb(32 36 32 / 0.3);
+
+  /* Tipografía */
+  --folio-font-sans: 'Geist Sans', ui-sans-serif, system-ui, sans-serif;
+  --folio-font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  /* Movimiento */
+  --folio-duration: 180ms;
+  --folio-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Retícula */
+  --folio-gutter: 1.5rem;
+  --folio-max-width: 72rem;
+}
+
+/*
+ * Tema oscuro. Se activa con data-theme="dark" en <html>
+ * (lo gestiona la preferencia de Ajustes → Personalización).
+ * Las categorías conservan sus tonos de marca.
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --folio-bg: #161816;
+  --folio-surface: #1e211e;
+  --folio-border: #353934;
+
+  --folio-ink: #ecede8;
+  --folio-muted: #9a9f96;
+
+  --folio-brand: #8fb09f;
+  --folio-otros: #4a4e48;
+  --folio-negative: #e08b7f;
+
+  --folio-scrim: rgb(0 0 0 / 0.55);
+}
