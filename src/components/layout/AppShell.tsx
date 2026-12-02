@@ -60,9 +60,6 @@ export function AppShell() {
             Nuevo movimiento
             <Plus size={16} strokeWidth={1.5} />
           </button>
-          <p className="mt-3 text-[12px] text-muted">
-            Atajos: <Kbd>G</Kbd> gasto · <Kbd>I</Kbd> ingreso · <Kbd>R</Kbd> repartir
-          </p>
         </div>
         <div className="mt-auto flex items-stretch border-t border-border">
           <NavLink
@@ -150,10 +147,6 @@ function BottomLink({ to, label, icon: Icon, end }: (typeof NAV)[number]) {
       {label}
     </NavLink>
   )
-}
-
-function Kbd({ children }: { children: string }) {
-  return <kbd className="border border-border px-1 font-mono text-[11px] text-ink">{children}</kbd>
 }
 
 function Initials({ text }: { text: string }) {

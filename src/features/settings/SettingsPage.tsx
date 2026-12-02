@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { LogOut } from 'lucide-react'
-import { Button, Field, FormFooter, PasswordInput, Segmented, Select, type FormMessage } from '@/components/ui'
+import { Button, Field, FormFooter, Kbd, PasswordInput, Segmented, Select, type FormMessage } from '@/components/ui'
 import { PageHeader, SectionTitle } from '@/components/layout/PageHeader'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { getProfile, updatePassword } from '@/features/auth/profile'
@@ -16,10 +16,47 @@ export function SettingsPage() {
       <div className="flex flex-col gap-14">
         <Appearance />
         <Personalization />
+        <Accessibility />
         <PasswordForm />
         <SessionSection />
       </div>
     </>
+  )
+}
+
+const SHORTCUTS: { keys: string[]; action: string }[] = [
+  { keys: ['G'], action: 'Registrar un gasto' },
+  { keys: ['I'], action: 'Registrar un ingreso' },
+  { keys: ['R'], action: 'Repartir el dinero sin asignar' },
+  { keys: ['Esc'], action: 'Cerrar el panel abierto' },
+]
+
+function Accessibility() {
+  return (
+    <section>
+      <SectionTitle>Accesibilidad</SectionTitle>
+      <div className="grid gap-4 border-b border-border py-5 sm:grid-cols-[1fr_20rem] sm:gap-10">
+        <div>
+          <p className="font-medium">Atajos de teclado</p>
+          <p className="mt-1 max-w-md text-[13px] text-muted">
+            En el ordenador, pulsa estas teclas desde cualquier pantalla para ir más rápido. No funcionan mientras
+            escribes en un campo.
+          </p>
+        </div>
+        <dl className="border-t border-border">
+          {SHORTCUTS.map((s) => (
+            <div key={s.action} className="flex items-center justify-between gap-4 border-b border-border py-2.5">
+              <dt className="text-sm">{s.action}</dt>
+              <dd className="flex gap-1">
+                {s.keys.map((k) => (
+                  <Kbd key={k}>{k}</Kbd>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
   )
 }
 
