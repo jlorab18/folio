@@ -59,6 +59,18 @@ export function lastMonthKeys(n: number): string[] {
   })
 }
 
+/** Primer y último día (ISO) del mes "YYYY-MM". */
+export function monthRange(key: string): { from: string; to: string } {
+  const [y, m] = key.split('-').map(Number)
+  return { from: toISODate(new Date(y, m - 1, 1)), to: toISODate(new Date(y, m, 0)) }
+}
+
+/** "2026-12" → "diciembre de 2026" */
+export function formatMonthKey(key: string): string {
+  const [y, m] = key.split('-').map(Number)
+  return formatMonth(new Date(y, m - 1, 1))
+}
+
 export function daysLeftInMonth(d = new Date()): number {
   const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()
   return last - d.getDate() + 1

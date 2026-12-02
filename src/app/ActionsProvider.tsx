@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { AllocateSheet } from '@/features/envelopes/AllocateSheet'
 import { EnvelopeFormSheet } from '@/features/envelopes/EnvelopeFormSheet'
+import { MonthAdjustSheet } from '@/features/envelopes/MonthAdjustSheet'
 import { EntrySheet, type EntryPreset } from '@/features/transactions/EntrySheet'
 import type { Envelope, Transaction } from '@/types/domain'
 
@@ -14,6 +15,8 @@ interface Actions {
   /** Abre un movimiento existente para editarlo */
   editEntry: (tx: Transaction) => void
   allocate: () => void
+  /** Restablecer o editar el reparto de un mes, o vaciarlo */
+  adjustMonth: () => void
   /** Sin argumento crea un sobre nuevo */
   editEnvelope: (envelope?: Envelope) => void
 }
@@ -22,6 +25,7 @@ type Open =
   | { sheet: 'none' }
   | { sheet: 'entry'; preset?: EntryPreset; tx?: Transaction }
   | { sheet: 'allocate' }
+  | { sheet: 'adjust' }
   | { sheet: 'envelope'; envelope?: Envelope }
 
 const Ctx = createContext<Actions | null>(null)
@@ -40,6 +44,7 @@ export function ActionsProvider({ children }: { children: ReactNode }) {
       newEntry: (preset) => setOpen({ sheet: 'entry', preset }),
       editEntry: (tx) => setOpen({ sheet: 'entry', tx }),
       allocate: () => setOpen({ sheet: 'allocate' }),
+      adjustMonth: () => setOpen({ sheet: 'adjust' }),
       editEnvelope: (envelope) => setOpen({ sheet: 'envelope', envelope }),
     }),
     [],
@@ -71,6 +76,7 @@ export function ActionsProvider({ children }: { children: ReactNode }) {
         onIncomeSaved={() => setOpen({ sheet: 'allocate' })}
       />
       <AllocateSheet open={open.sheet === 'allocate'} onClose={close} />
+      <MonthAdjustSheet open={open.sheet === 'adjust'} onClose={close} />
       <EnvelopeFormSheet
         open={open.sheet === 'envelope'}
         envelope={open.sheet === 'envelope' ? open.envelope : undefined}

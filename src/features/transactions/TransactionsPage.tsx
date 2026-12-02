@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Plus } from 'lucide-react'
+import { CalendarCog, Plus } from 'lucide-react'
 import { Amount, Button, EmptyState, Segmented, Select } from '@/components/ui'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { useActions } from '@/app/ActionsProvider'
@@ -19,7 +19,7 @@ const MATCH: Record<Filter, (t: Transaction) => boolean> = {
 
 export function TransactionsPage() {
   const { transactions, envelopes, envelopesById } = useFolio()
-  const { newEntry, editEntry } = useActions()
+  const { newEntry, editEntry, adjustMonth } = useActions()
   const [filter, setFilter] = useState<Filter>('all')
   const [envelope, setEnvelope] = useState('')
 
@@ -42,9 +42,14 @@ export function TransactionsPage() {
         eyebrow="Últimos 12 meses"
         title="Movimientos"
         actions={
-          <Button onClick={() => newEntry()}>
-            <Plus size={16} strokeWidth={1.5} /> Nuevo movimiento
-          </Button>
+          <>
+            <Button variant="ghost" onClick={adjustMonth} disabled={transactions.length === 0}>
+              <CalendarCog size={16} strokeWidth={1.5} /> Ajustar mes
+            </Button>
+            <Button onClick={() => newEntry()}>
+              <Plus size={16} strokeWidth={1.5} /> Nuevo movimiento
+            </Button>
+          </>
         }
       />
 

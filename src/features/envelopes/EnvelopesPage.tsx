@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowDown, ArrowUp, Plus } from 'lucide-react'
+import { ArrowDown, ArrowUp, CalendarCog, Plus } from 'lucide-react'
 import { Amount, Button, Swatch } from '@/components/ui'
 import { PageHeader, SectionTitle } from '@/components/layout/PageHeader'
 import { useActions } from '@/app/ActionsProvider'
@@ -12,7 +12,7 @@ import { StarterEnvelopes } from './StarterEnvelopes'
 
 export function EnvelopesPage() {
   const { envelopes, activeEnvelopes, summary, mutate } = useFolio()
-  const { editEnvelope, allocate } = useActions()
+  const { editEnvelope, allocate, adjustMonth } = useActions()
   const [moving, setMoving] = useState(false)
   const archived = envelopes.filter((e) => e.archived)
 
@@ -40,6 +40,9 @@ export function EnvelopesPage() {
         title="Sobres"
         actions={
           <>
+            <Button variant="ghost" onClick={adjustMonth} disabled={envelopes.length === 0}>
+              <CalendarCog size={16} strokeWidth={1.5} /> Ajustar mes
+            </Button>
             <Button variant="secondary" onClick={allocate} disabled={activeEnvelopes.length === 0}>
               Repartir
             </Button>

@@ -95,3 +95,27 @@ export async function updateTransaction(id: string, patch: Partial<TransactionIn
 export async function deleteTransaction(id: string) {
   unwrap(await supabase.from('transactions').delete().eq('id', id))
 }
+
+/**
+ * Sustituye los repartos de un mes por otros nuevos.
+ * Primero inserta los nuevos y después borra los antiguos; si el borrado
+ * falla, elimina lo insertado para no duplicar dinero.
+ */
+export async function replaceAllocations(oldIds: string[], rows: TransactionInput[]) {
+  let newIds: string[] = []
+  if (rows.length > 0) {
+    const inserted = unwrap(await supabase.from('transactions').insert(rows).select('id')) as { id: string }[]
+    newIds = inserted.map((r) => r.id)
+  }
+  if (oldIds.length === 0) return
+  const { error } = await supabase.from('transactions').delete().in('id', oldIds)
+  if (error) {
+    if (newIds.length > 0) await supabase.from('transactions').delete().in('id', newIds)
+    throw new Error(error.message)
+  }
+}
+
+/** Borra todos los movimientos entre dos fechas (incluidas). */
+export async function deleteTransactionsBetween(fromISO: string, toISO: string) {
+  unwrap(await supabase.from('transactions').delete().gte('occurred_on', fromISO).lte('occurred_on', toISO))
+}
