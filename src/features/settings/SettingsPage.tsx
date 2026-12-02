@@ -1,7 +1,9 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { Field, FormFooter, PasswordInput, Segmented, Select, type FormMessage } from '@/components/ui'
+import { LogOut } from 'lucide-react'
+import { Button, Field, FormFooter, PasswordInput, Segmented, Select, type FormMessage } from '@/components/ui'
 import { PageHeader, SectionTitle } from '@/components/layout/PageHeader'
-import { updatePassword } from '@/features/auth/profile'
+import { useAuth } from '@/features/auth/AuthProvider'
+import { getProfile, updatePassword } from '@/features/auth/profile'
 import { CURRENCIES, currencySymbol, type CurrencyCode } from '@/lib/money'
 import { usePreferences } from './PreferencesProvider'
 import type { ThemePref } from './theme'
@@ -13,8 +15,26 @@ export function SettingsPage() {
       <div className="flex flex-col gap-14">
         <Personalization />
         <PasswordForm />
+        <SessionSection />
       </div>
     </>
+  )
+}
+
+function SessionSection() {
+  const { session, signOut } = useAuth()
+  return (
+    <section>
+      <SectionTitle>Sesión</SectionTitle>
+      <div className="flex flex-col gap-4 pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-muted">
+          Has iniciado sesión como <span className="text-ink">{getProfile(session?.user).email}</span>
+        </p>
+        <Button variant="secondary" onClick={() => void signOut()}>
+          <LogOut size={16} strokeWidth={1.5} /> Cerrar sesión
+        </Button>
+      </div>
+    </section>
   )
 }
 

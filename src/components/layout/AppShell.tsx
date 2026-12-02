@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { BarChart3, LayoutGrid, ListOrdered, Mail, Plus, Settings, UserRound } from 'lucide-react'
+import { BarChart3, LayoutGrid, ListOrdered, LogOut, Mail, Plus, Settings, UserRound } from 'lucide-react'
 import { useActions } from '@/app/ActionsProvider'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { getProfile } from '@/features/auth/profile'
@@ -21,7 +21,7 @@ const SIDEBAR_NAV = [
 ]
 
 export function AppShell() {
-  const { session } = useAuth()
+  const { session, signOut } = useAuth()
   const profile = getProfile(session?.user)
   const { newEntry } = useActions()
 
@@ -64,16 +64,27 @@ export function AppShell() {
             Atajos: <Kbd>G</Kbd> gasto · <Kbd>I</Kbd> ingreso · <Kbd>R</Kbd> repartir
           </p>
         </div>
-        <NavLink
-          to="/perfil"
-          className="mt-auto flex items-center gap-3 border-t border-border px-6 py-4 transition-colors hover:bg-surface"
-        >
-          <Initials text={profile.initials} />
-          <span className="min-w-0">
-            <span className="block truncate text-sm font-medium">{profile.fullName || 'Tu perfil'}</span>
-            <span className="block truncate text-[12px] text-muted">{profile.email}</span>
-          </span>
-        </NavLink>
+        <div className="mt-auto flex items-stretch border-t border-border">
+          <NavLink
+            to="/perfil"
+            className="flex min-w-0 flex-1 items-center gap-3 py-4 pr-2 pl-6 transition-colors hover:bg-surface"
+          >
+            <Initials text={profile.initials} />
+            <span className="min-w-0">
+              <span className="block truncate text-sm font-medium">{profile.fullName || 'Tu perfil'}</span>
+              <span className="block truncate text-[12px] text-muted">{profile.email}</span>
+            </span>
+          </NavLink>
+          <button
+            type="button"
+            onClick={() => void signOut()}
+            aria-label="Cerrar sesión"
+            title="Cerrar sesión"
+            className="grid w-12 shrink-0 place-items-center border-l border-border text-muted transition-colors hover:bg-surface hover:text-ink"
+          >
+            <LogOut size={16} strokeWidth={1.5} />
+          </button>
+        </div>
       </aside>
 
       {/* Cabecera · móvil y tablet */}
