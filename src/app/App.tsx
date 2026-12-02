@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { lazy, Suspense, useEffect, useRef } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui'
 import { AppShell } from '@/components/layout/AppShell'
 import { Logo, TAGLINE } from '@/components/layout/Logo'
@@ -31,8 +31,38 @@ export function App() {
   )
 }
 
+/** Marca de sesión del navegador: la primera vez que se abre folio en esta pestaña. */
+const STARTED_KEY = 'folio-started'
+
+/**
+ * folio siempre empieza en Resumen: al abrirse en una pestaña nueva y al
+ * iniciar sesión. Recargar la página mantiene la pantalla actual.
+ */
+function useStartOnOverview(signedIn: boolean | null) {
+  const navigate = useNavigate()
+  const previous = useRef<boolean | null>(null)
+
+  useEffect(() => {
+    if (signedIn === null) return // aún cargando la sesión
+    const was = previous.current
+    previous.current = signedIn
+    if (!signedIn) return
+
+    let firstOpen = false
+    try {
+      firstOpen = !sessionStorage.getItem(STARTED_KEY)
+      sessionStorage.setItem(STARTED_KEY, '1')
+    } catch {
+      /* sin almacenamiento: solo aplica al iniciar sesión */
+    }
+    const justSignedIn = was === false
+    if (firstOpen || justSignedIn) navigate('/', { replace: true })
+  }, [signedIn, navigate])
+}
+
 function AuthGate() {
   const { session, loading } = useAuth()
+  useStartOnOverview(loading ? null : !!session)
   if (loading) return <Splash />
   if (!session) return <LoginPage />
   return (
