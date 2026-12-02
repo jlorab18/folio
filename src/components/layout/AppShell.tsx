@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet } from 'react-router-dom'
 import { BarChart3, LayoutGrid, ListOrdered, LogOut, Mail, Plus, Settings, UserRound } from 'lucide-react'
 import { useActions } from '@/app/ActionsProvider'
 import { useAuth } from '@/features/auth/AuthProvider'
@@ -30,7 +30,7 @@ export function AppShell() {
       {/* Barra lateral · escritorio */}
       <aside className="sticky top-0 hidden h-dvh flex-col border-r border-border lg:flex">
         <div className="border-b border-border px-6 py-6">
-          <Logo />
+          <HomeLink />
           <p className="mt-2 text-[13px] leading-snug text-muted">{TAGLINE}</p>
         </div>
         <nav className="flex flex-col py-3" aria-label="Principal">
@@ -89,7 +89,7 @@ export function AppShell() {
 
       {/* Cabecera · móvil y tablet */}
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-bg px-5 sm:px-6 lg:hidden">
-        <Logo />
+        <HomeLink />
         <div className="flex items-center gap-1">
           <NavLink
             to="/ajustes"
@@ -161,5 +161,14 @@ function Initials({ text }: { text: string }) {
     <span aria-hidden className="grid size-8 shrink-0 place-items-center bg-ink text-[12px] font-medium text-bg">
       {text || '·'}
     </span>
+  )
+}
+
+/** El logo lleva siempre al Resumen. */
+function HomeLink() {
+  return (
+    <Link to="/" aria-label="folio. Ir al Resumen" title="Ir al Resumen" className="inline-block transition-opacity hover:opacity-70">
+      <Logo />
+    </Link>
   )
 }
